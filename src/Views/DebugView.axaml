@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:CodeFirstAvalonia.ViewModels"
+             xmlns:v="clr-namespace:CodeFirstAvalonia.Views"
+             x:Class="CodeFirstAvalonia.Views.DebugView"
+             x:DataType="vm:DebugViewModel">
+
+    <Border Background="#AA000000"
+            CornerRadius="8"
+            Padding="12"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="10">
+        <StackPanel Spacing="4">
+            <TextBlock Text="Debug Info"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#00FF00" />
+
+            <Separator Margin="0,4" Background="#444444" />
+
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="FPS:" Foreground="#AAAAAA" FontSize="13" />
+                <TextBlock Text="{Binding Fps, StringFormat={}{0:F1}}"
+                           Foreground="#FFFFFF" FontSize="13" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Frame Time:" Foreground="#AAAAAA" FontSize="13" />
+                <TextBlock Text="{Binding FrameTime, StringFormat={}{0:F2} ms}"
+                           Foreground="#FFFFFF" FontSize="13" />
+            </StackPanel>
+
+            <TextBlock Text="FPS History" Foreground="#AAAAAA" FontSize="11" Margin="0,4,0,0" />
+            <v:SparklineControl Data="{Binding FpsHistory}" LineBrush="LimeGreen"
+                                ShowAxisValues="True" ValueFormat="F0"
+                                Width="300" Height="60" />
+
+            <Separator Margin="0,4" Background="#444444" />
+
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Entities:" Foreground="#AAAAAA" FontSize="13" />
+                <TextBlock Text="{Binding EntityCount}"
+                           Foreground="#FFFFFF" FontSize="13" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Memory:" Foreground="#AAAAAA" FontSize="13" />
+                <TextBlock Text="{Binding MemoryUsageMb, StringFormat={}{0} MB}"
+                           Foreground="#FFFFFF" FontSize="13" />
+            </StackPanel>
+
+            <TextBlock Text="Memory History (MB)" Foreground="#AAAAAA" FontSize="11" Margin="0,4,0,0" />
+            <v:SparklineControl Data="{Binding MemoryHistory}" LineBrush="DodgerBlue"
+                                ShowAxisValues="True" ValueFormat="F0"
+                                Width="300" Height="60" />
+
+            <Separator Margin="0,4" Background="#444444" />
+
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Graphics:" Foreground="#AAAAAA" FontSize="13" />
+                <TextBlock Text="{Binding GraphicsApi}"
+                           Foreground="#FFFFFF" FontSize="13" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Resolution:" Foreground="#AAAAAA" FontSize="13" />
+                <TextBlock Text="{Binding Resolution}"
+                           Foreground="#FFFFFF" FontSize="13" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Uptime:" Foreground="#AAAAAA" FontSize="13" />
+                <TextBlock Text="{Binding Uptime, StringFormat={}{0:hh\\:mm\\:ss}}"
+                           Foreground="#FFFFFF" FontSize="13" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
